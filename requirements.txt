@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+httpx
+prometheus-client
+structlog
+pydantic
+pytest
+pytest-asyncio
