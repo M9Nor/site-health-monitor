@@ -69,13 +69,23 @@
     {
       "title": "Application Logs",
       "type": "logs",
-      "datasource": { "type": "loki", "uid": "" },
+      "datasource": { "type": "loki", "uid": "loki" },
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 16 },
       "targets": [
         {
-          "expr": "{container_name=\"site-health-monitor\"}"
+          "expr": "{compose_service=\"app\"}",
+          "refId": "A"
         }
-      ]
+      ],
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      }
     }
   ],
   "schemaVersion": 39,

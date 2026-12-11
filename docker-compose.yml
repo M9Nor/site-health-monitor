@@ -12,10 +12,11 @@ services:
     logging:
       driver: loki
       options:
-        loki-url: "http://localhost:3100/loki/api/v1/push"
+        loki-url: "http://host.docker.internal:3100/loki/api/v1/push"
         loki-batch-size: "100"
-        loki-retries: "2"
-        loki-timeout: "2s"
+        loki-retries: "5"
+        loki-timeout: "10s"
+        loki-external-labels: "container_name={{.Name}}"
     depends_on:
       - loki
 
@@ -51,7 +52,7 @@ services:
 
   # ---- Grafana Loki (Bonus – Logging) ------------------------------------
   loki:
-    image: grafana/loki:3.3.2
+    image: grafana/loki:2.9.10
     container_name: loki
     ports:
       - "3100:3100"
